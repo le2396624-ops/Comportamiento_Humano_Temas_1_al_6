@@ -44,19 +44,57 @@ Temas y subtemas de comportamiento humano
             -webkit-text-fill-color: transparent;
             background-clip: text;
             display: inline-block;
+            margin-bottom: 0.8rem;
         }
 
-        header .sub {
-            font-size: 1.1rem;
-            color: #3e5f7a;
-            margin-top: 0.3rem;
-            border-top: 2px solid #cfddee;
-            padding-top: 0.8rem;
+        /* Información de la escuela */
+        .school-info {
+            background: #e8f0fa;
+            border: 1px solid #cbdae9;
+            border-radius: 40px;
+            padding: 0.6rem 2.2rem;
             display: inline-block;
-            font-weight: 400;
+            text-align: center;
+            line-height: 1.7;
+            box-shadow: 0 2px 8px rgba(0, 30, 60, 0.06);
         }
 
-        /* Tarjetas de temas */
+        .school-info .instituto {
+            font-weight: 700;
+            color: #0b2a4a;
+            font-size: 1.2rem;
+            letter-spacing: 0.3px;
+        }
+
+        .school-info .detalles {
+            font-size: 1rem;
+            color: #2c4a6a;
+        }
+
+        .school-info .detalles span {
+            margin: 0 0.5rem;
+            color: #6f8db0;
+        }
+
+        .school-info .materia {
+            font-weight: 600;
+            color: #1a4b7a;
+        }
+
+        /* Información del estudiante */
+        .student-info {
+            margin-top: 0.8rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #1a3c5e;
+            background: #f0f6fe;
+            border: 1px solid #d4e0f0;
+            border-radius: 30px;
+            padding: 0.4rem 2rem;
+            display: inline-block;
+            letter-spacing: 0.2px;
+        }
+
         .tema-card {
             background: #ffffff;
             border-radius: 20px;
@@ -120,7 +158,6 @@ Temas y subtemas de comportamiento humano
             transform: rotate(180deg);
         }
 
-        /* Cuerpo del tema (subtemas) */
         .tema-body {
             max-height: 0;
             overflow: hidden;
@@ -131,7 +168,7 @@ Temas y subtemas de comportamiento humano
         }
 
         .tema-card.abierto .tema-body {
-            max-height: 1800px; /* suficiente para todo el contenido */
+            max-height: 1800px;
             padding: 1.5rem 1.8rem 1.8rem;
             border-top-color: #dce6f0;
         }
@@ -179,7 +216,6 @@ Temas y subtemas de comportamiento humano
             color: #0f3b60;
         }
 
-        /* Fuentes */
         .fuentes {
             margin-top: 1.5rem;
             padding-top: 1rem;
@@ -222,10 +258,14 @@ Temas y subtemas de comportamiento humano
             font-weight: bold;
         }
 
-        /* Responsive */
         @media (max-width: 640px) {
             body { padding: 1rem 0.8rem; }
             header h1 { font-size: 2rem; }
+            .school-info { padding: 0.5rem 1.2rem; }
+            .school-info .instituto { font-size: 1rem; }
+            .school-info .detalles { font-size: 0.85rem; }
+            .school-info .detalles span { margin: 0 0.2rem; }
+            .student-info { font-size: 0.9rem; padding: 0.3rem 1.2rem; }
             .tema-header { padding: 1rem 1.2rem; flex-wrap: wrap; }
             .tema-header .nombre { font-size: 1.05rem; }
             .tema-body { padding: 0 1.2rem; }
@@ -234,12 +274,10 @@ Temas y subtemas de comportamiento humano
             .fuentes ul { flex-direction: column; gap: 0.2rem; }
         }
 
-        /* small touch */
         .tema-header:active {
             background: #e3edf7;
         }
 
-        /* scroll suave */
         html {
             scroll-behavior: smooth;
         }
@@ -248,8 +286,22 @@ Temas y subtemas de comportamiento humano
 <body>
     <div class="container">
         <header>
-            <h1>🧠 Comportamiento Organizacional</h1>
-            <div class="sub"></div>
+            <h1>Comportamiento Organizacional</h1>
+            
+            <!-- Información de la escuela -->
+            <div class="school-info">
+                <div class="instituto">Instituto Tecnológico Superior Purhépecha</div>
+                <div class="detalles">
+                    Ingeniería en Energías Renovables
+                    <span>•</span>
+                    <span class="materia">Materia: Comportamiento Humano en las Organizaciones</span>
+                </div>
+            </div>
+
+            <!-- Información del estudiante -->
+            <div class="student-info">
+                Leonardo Alberto Estrada Álvarez (S23070003)
+            </div>
         </header>
 
         <main id="temas-container"></main>
@@ -257,9 +309,6 @@ Temas y subtemas de comportamiento humano
 
     <script>
         (function() {
-            // --------------------------------------------------------------
-            // DATOS: 6 temas con subtemas y fuentes (extraídos del PDF)
-            // --------------------------------------------------------------
             const temasData = [{
                 id: 1,
                 titulo: "La organización",
@@ -337,16 +386,12 @@ Temas y subtemas de comportamiento humano
                 ]
             }];
 
-            // --------------------------------------------------------------
-            // Renderizado dinámico
-            // --------------------------------------------------------------
             const container = document.getElementById('temas-container');
 
             function renderTemas() {
                 let html = '';
                 temasData.forEach((tema, index) => {
                     const temaId = `tema-${tema.id}`;
-                    // Construir subtemas
                     let subtemasHtml = '';
                     tema.subtemas.forEach(st => {
                         subtemasHtml += `
@@ -360,13 +405,12 @@ Temas y subtemas de comportamiento humano
                         `;
                     });
 
-                    // Fuentes
                     let fuentesHtml = '';
                     if (tema.fuentes && tema.fuentes.length) {
                         const items = tema.fuentes.map(f => `<li>${f}</li>`).join('');
                         fuentesHtml = `
                             <div class="fuentes">
-                                <span class="label">📚 Fuentes base</span>
+                                <span class="label">Fuentes base</span>
                                 <ul>${items}</ul>
                             </div>
                         `;
@@ -391,29 +435,15 @@ Temas y subtemas de comportamiento humano
 
                 container.innerHTML = html;
 
-                // --------------------------------------------------------------
-                // Eventos: toggle de acordeón
-                // --------------------------------------------------------------
                 const headers = container.querySelectorAll('.tema-header');
                 headers.forEach(header => {
                     header.addEventListener('click', function(e) {
                         const targetId = this.getAttribute('data-target');
                         const card = document.getElementById(targetId);
                         if (!card) return;
-
-                        // Cerrar otros temas (opcional: acordeón puro)
-                        // Si quieres que se cierren los demás, descomenta:
-                        // container.querySelectorAll('.tema-card').forEach(c => {
-                        //     if (c.id !== targetId) c.classList.remove('abierto');
-                        // });
-
-                        // Alternar el estado del clickeado
                         card.classList.toggle('abierto');
                     });
                 });
-
-                // Por defecto, abrir el primer tema (opcional)
-                // container.querySelector('.tema-card')?.classList.add('abierto');
             }
 
             renderTemas();
