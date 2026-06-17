@@ -168,7 +168,7 @@ Temas y subtemas de comportamiento humano
         }
 
         .tema-card.abierto .tema-body {
-            max-height: 1800px;
+            max-height: 2000px;
             padding: 1.5rem 1.8rem 1.8rem;
             border-top-color: #dce6f0;
         }
@@ -258,6 +258,39 @@ Temas y subtemas de comportamiento humano
             font-weight: bold;
         }
 
+        /* Estilos para el video relacionado */
+        .video-link-container {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2ebf5;
+        }
+
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #1a4b7a;
+            color: #ffffff;
+            padding: 0.5rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .video-link:hover {
+            background: #0b2a4a;
+            transform: scale(1.02);
+        }
+
+        .video-link::before {
+            content: "▶";
+            font-size: 0.75rem;
+        }
+
         @media (max-width: 640px) {
             body { padding: 1rem 0.8rem; }
             header h1 { font-size: 2rem; }
@@ -272,6 +305,7 @@ Temas y subtemas de comportamiento humano
             .tema-card.abierto .tema-body { padding: 1rem 1.2rem 1.4rem; }
             .subtema .sub-desc { font-size: 0.9rem; }
             .fuentes ul { flex-direction: column; gap: 0.2rem; }
+            .video-link { font-size: 0.85rem; padding: 0.4rem 1.2rem; }
         }
 
         .tema-header:active {
@@ -322,7 +356,11 @@ Temas y subtemas de comportamiento humano
                 fuentes: [
                     "Kast, F. y Rosenzweig, J. (1998). Administración en las organizaciones. Enfoque de sistemas y de contingencias.",
                     "Katz, D. y Kahn, R. (1997). Psicología social de las organizaciones."
-                ]
+                ],
+                video: {
+                    url: "https://youtu.be/xghDyTSw9QQ?si=tCIJllI6CzEGD6sP",
+                    titulo: "LAS ORGANIZACIONES COMO SISTEMAS"
+                }
             }, {
                 id: 2,
                 titulo: "El individuo en la organización",
@@ -335,7 +373,11 @@ Temas y subtemas de comportamiento humano
                 fuentes: [
                     "Newstrom, J. W. (2007). Comportamiento humano en el trabajo.",
                     "Zepeda, F. (1999). Psicología organizacional."
-                ]
+                ],
+                video: {
+                    url: "https://youtu.be/lq8JbTyiraQ?si=kMXzUgtLFlWPgQOb",
+                    titulo: "COMPORTAMIENTO INDIVIDUAL"
+                }
             }, {
                 id: 3,
                 titulo: "Grupos y conflictos en la organización",
@@ -348,7 +390,11 @@ Temas y subtemas de comportamiento humano
                 fuentes: [
                     "Jennings, D. y Watman, S. (1996). Toma de decisiones. Un enfoque integrado.",
                     "Newstrom, J. W. (2007). Comportamiento humano en el trabajo."
-                ]
+                ],
+                video: {
+                    url: "https://youtu.be/ajpILcwPE5U?si=ws5lyIkpTrsyU9Yg",
+                    titulo: "Grupos y equipos de trabajo, y trabajo en equipo"
+                }
             }, {
                 id: 4,
                 titulo: "Comunicación en la organización",
@@ -359,7 +405,11 @@ Temas y subtemas de comportamiento humano
                 fuentes: [
                     "Newstrom, J. W. (2007). Comportamiento humano en el trabajo.",
                     "Zepeda, F. (1999). Psicología organizacional."
-                ]
+                ],
+                video: {
+                    url: "https://youtu.be/5uS4XCqpX-U?si=__wfeYxI2AqxyjUC",
+                    titulo: "¿Qué es Comunicación Organizacional?"
+                }
             }, {
                 id: 5,
                 titulo: "Liderazgo en las organizaciones",
@@ -371,7 +421,11 @@ Temas y subtemas de comportamiento humano
                 fuentes: [
                     "Hugues, R., Ginnett, R. y Curphy, G. (2007). Liderazgo. Cómo aprovechar las lecciones de la experiencia.",
                     "Rabouin, R. R. (2007). El sentido del Liderazgo."
-                ]
+                ],
+                video: {
+                    url: "https://youtu.be/r9Riujuqi0o?si=pNmNr_zBf5kY2GuZ",
+                    titulo: "Los 6 Estilos de Liderazgo"
+                }
             }, {
                 id: 6,
                 titulo: "Estrés laboral",
@@ -383,7 +437,11 @@ Temas y subtemas de comportamiento humano
                 fuentes: [
                     "Newstrom, J. W. (2007). Comportamiento humano en el trabajo.",
                     "Zepeda, F. (1999). Psicología organizacional."
-                ]
+                ],
+                video: {
+                    url: "https://youtu.be/5snOSoGQnSM?si=pUyFNvpcu1UXVK9_",
+                    titulo: "SÍNDROME DE BURNOUT"
+                }
             }];
 
             const container = document.getElementById('temas-container');
@@ -416,6 +474,18 @@ Temas y subtemas de comportamiento humano
                         `;
                     }
 
+                    // Video relacionado
+                    let videoHtml = '';
+                    if (tema.video && tema.video.url) {
+                        videoHtml = `
+                            <div class="video-link-container">
+                                <a href="${tema.video.url}" target="_blank" rel="noopener noreferrer" class="video-link">
+                                    Video relacionado: ${tema.video.titulo}
+                                </a>
+                            </div>
+                        `;
+                    }
+
                     html += `
                         <div class="tema-card" id="${temaId}">
                             <div class="tema-header" data-target="${temaId}">
@@ -428,6 +498,7 @@ Temas y subtemas de comportamiento humano
                             <div class="tema-body">
                                 ${subtemasHtml}
                                 ${fuentesHtml}
+                                ${videoHtml}
                             </div>
                         </div>
                     `;
@@ -451,4 +522,3 @@ Temas y subtemas de comportamiento humano
     </script>
 </body>
 </html>
-
