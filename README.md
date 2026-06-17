@@ -249,7 +249,7 @@ Temas y subtemas de comportamiento humano
     <div class="container">
         <header>
             <h1>🧠 Comportamiento Organizacional</h1>
-            <div class="sub">Toca o haz clic en cada tema para desplegar sus subtemas</div>
+            <div class="sub"></div>
         </header>
 
         <main id="temas-container"></main>
